@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/settings.json
+.vscode/c_cpp_properties.json
+build/
+.env
+.DS_Store
+Thumbs.db
+settings.txt

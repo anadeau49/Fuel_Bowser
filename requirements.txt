@@ -1,0 +1,6 @@
+black
+pylint
+Pillow
+tk
+RPi.GPIO ; platform_system == "Linux"
+fake-rpi ; platform_system == "Windows"
