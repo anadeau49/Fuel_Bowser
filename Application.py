@@ -10,19 +10,8 @@ from Event import Event
 class Application(metaclass=SingletonMeta):
 	def __init__(self, width: int, height: int, title: str = "Bowser"):
 		sdl2.SDL_Init(sdl2.SDL_INIT_VIDEO)
-		self._window = sdl2.SDL_CreateWindow(
-			title.encode("utf-8"),
-			sdl2.SDL_WINDOWPOS_CENTERED,
-			sdl2.SDL_WINDOWPOS_CENTERED,
-			width,
-			height,
-			sdl2.SDL_WINDOW_FULLSCREEN | sdl2.SDL_WINDOW_SHOWN
-		)
-		self._renderer = sdl2.SDL_CreateRenderer(
-			self._window, 
-			-1, 
-			sdl2.SDL_RENDERER_ACCELERATED | sdl2.SDL_RENDERER_PRESENTVSYNC
-		)
+		self._window = sdl2.SDL_CreateWindow(title.encode("utf-8"), sdl2.SDL_WINDOWPOS_CENTERED, sdl2.SDL_WINDOWPOS_CENTERED, width, height, sdl2.SDL_WINDOW_FULLSCREEN | sdl2.SDL_WINDOW_SHOWN)
+		self._renderer = sdl2.SDL_CreateRenderer(self._window, -1, sdl2.SDL_RENDERER_ACCELERATED | sdl2.SDL_RENDERER_PRESENTVSYNC)
 		self.asset_manager = AssetManager()
 		self.scene_manager = SceneManager()
 		self._running = False
