@@ -53,9 +53,9 @@ class Event:
 		tf = Event._sdl_event.tfinger
 		return (tf.touchId, tf.x, tf.y, tf.dx, tf.dy)
 
-@staticmethod
-def get_window_size(window) -> tuple[int,int]:
-	w = sdl2.c_int()
-	h = sdl2.c_int()
-	sdl2.SDL_GetWindowSize(window, w, h)
-	return (w.value, h.value)
+	@staticmethod
+	def get_window_size(window) -> tuple[int,int]:
+		w = sdl2.c_int()
+		h = sdl2.c_int()
+		sdl2.SDL_GetWindowSize(window, w, h)
+		return (w.value, h.value)

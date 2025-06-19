@@ -4,8 +4,9 @@ from VisualComponent import VisualComponent
 from EventDispatcher import EventDispatcher
 
 class Scene(ABC):
-	visual_components: List[VisualComponent] = []
-	event_dispatcher: EventDispatcher = EventDispatcher()
+	def __init__(self):
+		self.visual_components: List[VisualComponent] = []
+		self.event_dispatcher = EventDispatcher()
 
 	@abstractmethod
 	def load(self) -> None:
@@ -23,7 +24,7 @@ class Scene(ABC):
 		...
 
 	@abstractmethod
-	def handle_update(self, delta_time: float) -> None:
+	def handle_update(self) -> None:
 		"""Update scene logic given the time since last frame."""
 		...
 

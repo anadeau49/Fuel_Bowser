@@ -1,6 +1,8 @@
 from Application import Application
 from Font    import Font
 from Color   import Color
+from Menu import Menu
+from SceneManager import TransitType
 
 def main():
     app = Application(800, 600, "Bowser")
@@ -15,8 +17,9 @@ def main():
     app.asset_manager.add("orange",      Color(255, 165,   0, 255))
     app.asset_manager.add("light_green", Color(144, 238, 144, 255))
     
+    app.scene_manager.add_scene("menu", Menu())
+    app.scene_manager.transition_to_scene(TransitType.PUSH, "Menu")
     app.start()
-
 
 if __name__ == "__main__":
     main()

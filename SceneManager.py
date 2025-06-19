@@ -44,7 +44,7 @@ class SceneManager:
 			cls._push_and_load_scene(name)
 		elif transit_type == TransitType.POP:
 			cls._pop_and_unload_scene()
-		cls._active_scene = cls._loaded_scenes[-1] if cls._loaded_scenes else None
+		cls._active_scene = cls._loaded_scenes[0]
 
 	@classmethod
 	def get_active_scene(cls) -> Optional[Scene]:

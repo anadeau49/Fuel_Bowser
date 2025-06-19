@@ -1,7 +1,6 @@
 import sdl2
 import sdl2.sdlttf as sdlttf
 from typing import Tuple
-
 from VisualComponent import VisualComponent
 from Color import Color
 from Font import Font
