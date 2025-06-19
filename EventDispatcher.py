@@ -2,6 +2,7 @@ from typing import Dict
 from Observer import Observer
 from Event import Event
 from Observer import Observer
+from Observable import Observable
 
 class EventDispatcher:
 	_events: Dict[int, Observable] = {}
