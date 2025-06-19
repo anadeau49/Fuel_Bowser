@@ -1,0 +1,27 @@
+import sdl2
+import sdl2.sdlimage as sdlimage
+from Asset import Asset
+
+class Texture(Asset):
+	def __init__(self, renderer: sdl2.SDL_Renderer, filepath: str) -> None:
+		surface = sdlimage.IMG_Load(filepath.encode("utf-8"))
+		tex = sdl2.SDL_CreateTextureFromSurface(renderer, surface)
+		sdl2.SDL_FreeSurface(surface)
+		self._texture = tex
+		w = sdl2.c_int()
+		h = sdl2.c_int()
+		sdl2.SDL_QueryTexture(self._texture, None, None, w, h)
+		self._width = w.value
+		self._height = h.value
+
+	def get_texture(self) -> sdl2.SDL_Texture:
+		return self._texture
+
+	def get_width(self) -> int:
+		return self._width
+
+	def get_height(self) -> int:
+		return self._height
+
+	def getType(self) -> str:
+		return "Texture"
