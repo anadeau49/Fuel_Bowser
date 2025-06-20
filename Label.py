@@ -7,14 +7,16 @@ from Font import Font
 
 class Label(VisualComponent):
 	def __init__(self, x: int, y: int, font: Font, color: Color, text: str, renderer: sdl2.SDL_Renderer) -> None:
-		surface = sdlttf.TTF_RenderUTF8_Blended(font.get_ttf_font(), text.encode("utf-8"), color.to_tuple())
+		r, g, b, a = color.to_tuple()
+		sdl_color = sdl2.SDL_Color(r, g, b, a)
+		surface = sdlttf.TTF_RenderUTF8_Blended(font.get_ttf_font(), text.encode("utf-8"), sdl_color)
 		tex = sdl2.SDL_CreateTextureFromSurface(renderer, surface)
 		w = sdl2.c_int(surface.contents.w)
 		h = sdl2.c_int(surface.contents.h)
 		sdl2.SDL_FreeSurface(surface)
 		super().__init__(x, y, w.value, h.value)
 		self._texture = tex
-		self._renderer = renderer
+		self.renderer = renderer
 		self._text = text
 		self._font = font
 		self._color = color
@@ -41,6 +43,6 @@ class Label(VisualComponent):
 	def notification(self) -> None:
 		pass
 
-	def draw(self, renderer: sdl2.SDL_Renderer) -> None:
+	def draw(self) -> None:
 		dst = sdl2.SDL_Rect(self.rectangle.x, self.rectangle.y, self.rectangle.w, self.rectangle.h)
-		sdl2.SDL_RenderCopy(renderer, self._texture, None, dst)
+		sdl2.SDL_RenderCopy(self.renderer, self._texture, None, dst)

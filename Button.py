@@ -1,4 +1,5 @@
 import sdl2
+import sdl2.sdlgfx as gfx
 from typing import Tuple
 from VisualComponent import VisualComponent
 from Observer import Observer
@@ -43,10 +44,13 @@ class Button(VisualComponent, Observer):
 	def draw(self) -> None:
 		col = self.ho_color if self.is_hovered else self.bg_color
 		r, g, b, a = col.to_tuple()
-		sdl2.SDL_SetRenderDrawColor(self.renderer, r, g, b, a)
-		rect = sdl2.SDL_Rect(self.rectangle.x, self.rectangle.y, self.rectangle.w, self.rectangle.h)
-		sdl2.SDL_RenderFillRect(self.renderer, rect)
+		sdl2.SDL_SetRenderDrawBlendMode(self.renderer, sdl2.SDL_BLENDMODE_BLEND)
+		x1 = self.rectangle.x
+		y1 = self.rectangle.y
+		x2 = x1 + self.rectangle.w
+		y2 = y1 + self.rectangle.h
+		radius = 10  
+		gfx.roundedBoxRGBA(self.renderer, x1, y1, x2, y2, radius, r, g, b, a)  
 		br, bg, bb, ba = self.br_color.to_tuple()
-		sdl2.SDL_SetRenderDrawColor(self.renderer, br, bg, bb, ba)
-		sdl2.SDL_RenderDrawRect(self.renderer, rect)
-		self.label.draw(self.renderer)
+		gfx.roundedRectangleRGBA(self.renderer, x1, y1, x2, y2, radius, br, bg, bb, ba)
+		self.label.draw()
