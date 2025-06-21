@@ -58,7 +58,7 @@ class Menu(Scene):
 		sdlttf.TTF_SizeUTF8(font.get_ttf_font(), "2020-20-20   00:00:00".encode("utf-8"), w, h)
 		self.date_Label = Label((Application().window_width - w.value) // 2, 30, font, color[1], datetime.now().strftime("%Y-%m-%d   %H:%M:%S"), Application()._renderer)
 		self.visual_components.append(self.date_Label)
-		self.visual_components.append(Image(50, 50,)))
+		self.visual_components.append(Image(50, 50, 267, 213, fill_car))
    
 	def unload(self) -> None:
 		self.event_dispatcher.clear()
