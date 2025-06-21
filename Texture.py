@@ -1,11 +1,12 @@
 import sdl2
 import sdl2.sdlimage as sdlimage
 from Asset import Asset
+from Application import Application
 
 class Texture(Asset):
-	def __init__(self, renderer: sdl2.SDL_Renderer, filepath: str) -> None:
+	def __init__(self, filepath: str) -> None:
 		surface = sdlimage.IMG_Load(filepath.encode("utf-8"))
-		tex = sdl2.SDL_CreateTextureFromSurface(renderer, surface)
+		tex = sdl2.SDL_CreateTextureFromSurface(Application()._renderer, surface)
 		sdl2.SDL_FreeSurface(surface)
 		self._texture = tex
 		w = sdl2.c_int()

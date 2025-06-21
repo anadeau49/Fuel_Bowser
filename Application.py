@@ -32,6 +32,7 @@ class Application(metaclass=Singleton):
 			sdl2.SDL_SetRenderDrawColor(self._renderer, 0, 0, 50, 255)
 			sdl2.SDL_RenderClear(self._renderer)
 			self.scene_manager.get_active_scene().handle_refresh()
+			self.scene_manager.get_active_scene().handle_update()
 			sdl2.SDL_RenderPresent(self._renderer)
 		self.stop()
 

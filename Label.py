@@ -19,15 +19,15 @@ class Label(VisualComponent):
 		self.renderer = renderer
 		self._text = text
 		self._font = font
-		self._color = color
+		self._color = sdl_color
 
 	def get_text(self) -> str:
 		return self._text
 
 	def change_text(self, new_text: str) -> None:
 		self._text = new_text
-		surface = sdlttf.TTF_RenderUTF8_Blended(self._font.get_ttf_font(), new_text.encode("utf-8"), self._color.to_tuple())
-		tex = sdl2.SDL_CreateTextureFromSurface(self._renderer, surface)
+		surface = sdlttf.TTF_RenderUTF8_Blended(self._font.get_ttf_font(), new_text.encode("utf-8"), self._color)
+		tex = sdl2.SDL_CreateTextureFromSurface(self.renderer, surface)
 		w = sdl2.c_int(surface.contents.w)
 		h = sdl2.c_int(surface.contents.h)
 		sdl2.SDL_FreeSurface(surface)
