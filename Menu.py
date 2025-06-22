@@ -9,6 +9,7 @@ from Color import Color
 import sdl2
 import sdl2.sdlttf as sdlttf
 from datetime import datetime
+from Hud import Hud
 
 
 class Menu(Scene):
@@ -16,7 +17,10 @@ class Menu(Scene):
 		super().__init__()
   
 	def load(self) -> None:
-		color : list[Color] = [Application().asset_manager.get("black"), Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("orange"), Application().asset_manager.get("light_green")]
+		self.hud = Hud(self)
+		w = sdl2.c_int()
+		h = sdl2.c_int()
+		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy")]
 		font = Application().asset_manager.get("text")
 		font2 = Application().asset_manager.get("title")
 		buttonTitles: list[str] = ["Fill Car", "Fill Bowser", "Utilities", "Drain Car", "Drain Bowser", "Fuel Selection","Manual", "Vitals", "Empty Hoses"]
@@ -30,36 +34,32 @@ class Menu(Scene):
 		manual = Application().asset_manager.get("manual")
 		vitals = Application().asset_manager.get("vitals")
 		empty_hoses = Application().asset_manager.get("empty_hoses")
-
-		cols = 3
-		rows = 3
-		btn_w_t = (Application().window_width * 0.80) / cols
-		btn_h_t = (Application().window_height * 0.60) / rows
+  
+		btn_w_t = (Application().window_width * 0.80) / 3
+		btn_h_t = (Application().window_height * 0.60) / 3
 		btn_w = int(btn_w_t * 0.8)
 		btn_h = int(btn_h_t * 0.85)
-		spacing_x = (btn_w_t - btn_w) / 2
-		spacing_y = (btn_h_t - btn_h) / 2
-		offset_x  = (Application().window_width  - (Application().window_width * 0.8)) / 2
-		offset_y  = (Application().window_height - (Application().window_height * 0.6)) / 2
-
+		
 		for i in range(9):
-			w = sdl2.c_int()
-			h = sdl2.c_int()
-			ttf = font.get_ttf_font()
-			sdlttf.TTF_SizeUTF8(ttf, buttonTitles[i].encode("utf-8"), w, h)
-			label_w, label_h = w.value, h.value
-			col = i % cols
-			row = i // cols
-			x = int(offset_x + col * btn_w_t + spacing_x)
-			y = int(offset_y + row * btn_h_t + spacing_y)
-			self.visual_components.append(Button(x, y, x + (btn_w - label_w) // 2, y + 15, btn_w, btn_h, font, buttonTitles[i], color[2], color[2], color[1], color[1], buttonEvents[i], Application()._renderer))
+			sdlttf.TTF_SizeUTF8(font.get_ttf_font(), buttonTitles[i].encode("utf-8"), w, h)
+			label_w = w.value
+			col = i % 3
+			row = i // 3
+			x = int(((Application().window_width  - (Application().window_width * 0.8)) / 2) + col * btn_w_t + ((btn_w_t - btn_w) / 2))
+			y = int(((Application().window_height - (Application().window_height * 0.6)) / 2) + row * btn_h_t + ((btn_h_t - btn_h) / 2))
+			self.visual_components.append(Button(x, y, x + (btn_w - label_w) // 2, y + 15, btn_w, btn_h, font, buttonTitles[i], color[1], color[1], color[0], color[0], buttonEvents[i], Application()._renderer))
 		sdlttf.TTF_SizeUTF8(font2.get_ttf_font(), "HOME".encode("utf-8"), w, h)
 		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[1], "HOME", Application()._renderer))
-		sdlttf.TTF_SizeUTF8(font.get_ttf_font(), "2020-20-20   00:00:00".encode("utf-8"), w, h)
-		self.date_Label = Label((Application().window_width - w.value) // 2, 30, font, color[1], datetime.now().strftime("%Y-%m-%d   %H:%M:%S"), Application()._renderer)
-		self.visual_components.append(self.date_Label)
-		self.visual_components.append(Image(50, 50, 267, 213, fill_car))
-   
+		self.visual_components.append(Image(194, 204, 214, 85, fill_car.get_texture()))
+		self.visual_components.append(Image(540, 200, 196, 90, fill_bowser.get_texture()))
+		self.visual_components.append(Image(889, 206, 188, 83, utilities.get_texture()))
+		self.visual_components.append(Image(194, 370, 215, 82, drain_car.get_texture()))
+		self.visual_components.append(Image(533, 354, 208, 100, drain_bowser.get_texture()))
+		self.visual_components.append(Image(886, 364, 192, 88, fuel_selection.get_texture()))
+		self.visual_components.append(Image(210, 528, 176, 83, manual.get_texture()))
+		self.visual_components.append(Image(550, 520, 190, 91, vitals.get_texture()))
+		self.visual_components.append(Image(930, 550, 110, 54, empty_hoses.get_texture()))
+		
 	def unload(self) -> None:
 		self.event_dispatcher.clear()
 		self.visual_components.clear()
@@ -68,8 +68,7 @@ class Menu(Scene):
 		...
   
 	def handle_update(self) -> None:
-		if datetime.now().strftime("%Y-%m-%d   %H:%M:%S") != self.date_Label._text:
-			self.date_Label.change_text(datetime.now().strftime("%Y-%m-%d   %H:%M:%S"))
+		self.hud.update()
   
 	def handle_refresh(self) -> None:
 		for component in self.visual_components:

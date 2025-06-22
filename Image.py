@@ -4,9 +4,9 @@ from Application import Application
 from ctypes import byref
 
 class Image(VisualComponent):
-	def __init__(self, x: int, y: int, w: int, h: int, texture: sdl2.SDL_Texture) -> None:
+	def __init__(self, x: int, y: int, w: int, h: int, texture_ptr) -> None:
 		super().__init__(x, y, w, h)
-		self.texture = texture
+		self.texture = texture_ptr
 
 	def notification(self) -> None:
 		pass

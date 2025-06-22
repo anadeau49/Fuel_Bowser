@@ -2,6 +2,7 @@ from Application import Application
 from Font import Font
 from Color import Color
 from Menu import Menu
+from FuelSelection import FuelSelection
 from SceneManager import TransitType
 from Texture import Texture
 
@@ -29,8 +30,9 @@ def main():
     app.asset_manager.add("empty_hoses", Texture("assets/textures/empty_hoses.png"))
     app.asset_manager.add("logo", Texture("assets/textures/logo.png"))
         
+    app.scene_manager.add_scene("FuelSelection", FuelSelection())
     app.scene_manager.add_scene("Menu", Menu())
-    app.scene_manager.transition_to_scene(TransitType.PUSH, "Menu")
+    app.scene_manager.transition_to_scene(TransitType.PUSH, "FuelSelection")
     app.start()
 
 if __name__ == "__main__":

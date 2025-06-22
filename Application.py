@@ -39,6 +39,9 @@ class Application(metaclass=Singleton):
 	def stop(self) -> None:
 		sdl2.SDL_DestroyRenderer(self._renderer)
 		sdl2.SDL_DestroyWindow(self._window)
+		self.asset_manager.get("littleText").close()
+		self.asset_manager.get("text").close()
+		self.asset_manager.get("title").close()
 		sdlttf.TTF_Quit()
 		sdl2.SDL_Quit()
 		sys.exit(0)
