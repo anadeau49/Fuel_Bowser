@@ -13,7 +13,7 @@ class DigitalBox(VisualComponent):
     self.ho_color  = hovered_color
     self.br_color = border_color
     self.hover   = False
-    self.text    = str("1253")
+    self.text    = str(" ")
     self.label = Label(x, y, font, text_color, self.text, Application()._renderer)
     
   def notification(self) -> None:
