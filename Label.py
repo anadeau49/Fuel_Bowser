@@ -41,7 +41,7 @@ class Label(VisualComponent):
 		self.change_text(self._text)
 
 	def notification(self) -> None:
-		pass
+		...
 
 	def draw(self) -> None:
 		dst = sdl2.SDL_Rect(self.rectangle.x, self.rectangle.y, self.rectangle.w, self.rectangle.h)

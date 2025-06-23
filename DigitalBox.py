@@ -4,15 +4,16 @@ import sdl2
 from Label            import Label
 from Application      import Application
 from Event import Event
+import sdl2.sdlgfx as gfx
 
 class DigitalBox(VisualComponent):
   def __init__(self, x : int, y : int, w : int, h : int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color) -> None:
     super().__init__(x, y, w, h) 
     self.bg_color     = background_color
-    self.hovered_color  = hovered_color
-    self.border_color = border_color
+    self.ho_color  = hovered_color
+    self.br_color = border_color
     self.hover   = False
-    self.text    = str()
+    self.text    = str("1253")
     self.label = Label(x, y, font, text_color, self.text, Application()._renderer)
     
   def notification(self) -> None:
@@ -31,7 +32,18 @@ class DigitalBox(VisualComponent):
           self.text = self.text[:-1]
           self.label.change_text(self.text if self.text else " ")
     self.label.change_text(self.text)
-  def draw() -> None:
-    ...
+  def draw(self) -> None:
+    col = self.ho_color if self.hover else self.bg_color
+    r, g, b, a = col.to_tuple()
+    sdl2.SDL_SetRenderDrawBlendMode(Application()._renderer, sdl2.SDL_BLENDMODE_BLEND)
+    x1 = self.rectangle.x
+    y1 = self.rectangle.y
+    x2 = x1 + self.rectangle.w
+    y2 = y1 + self.rectangle.h
+    radius = 10  
+    gfx.roundedBoxRGBA(Application()._renderer, x1, y1, x2, y2, radius, r, g, b, a)  
+    br, bg, bb, ba = self.br_color.to_tuple()
+    gfx.roundedRectangleRGBA(Application()._renderer, x1, y1, x2, y2, radius, br, bg, bb, ba)
+    self.label.draw()
 
-     
+      

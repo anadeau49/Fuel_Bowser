@@ -1,12 +1,10 @@
 import sdl2
 import sdl2.sdlgfx as gfx
-from typing import Tuple
 from VisualComponent import VisualComponent
 from Observer import Observer
 from Event import Event
 from Label import Label
 from Color import Color
-from ctypes import byref
 
 class Button(VisualComponent, Observer):
 	def __init__(self, x: int, y: int, x_Label : int, y_Label : int , width: int, height: int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color, event_type: int, renderer: sdl2.SDL_Renderer) -> None:
