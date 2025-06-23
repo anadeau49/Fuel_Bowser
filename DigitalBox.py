@@ -1,10 +1,9 @@
 from VisualComponent import VisualComponent
 from Color import Color
-from sdl2 import sdl2
+import sdl2
 from Label            import Label
 from Application      import Application
 from Event import Event
-from ctypes import byref
 
 class DigitalBox(VisualComponent):
   def __init__(self, x : int, y : int, w : int, h : int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color) -> None:
