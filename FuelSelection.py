@@ -8,15 +8,19 @@ from Label import Label
 import sdl2
 from Hud import Hud
 from KeyBoard import KeyBoard
+from DigitalBox import DigitalBox
 
 class FuelSelection(Scene):
 	def __init__(self):
 		super().__init__()
 
 	def load(self) -> None:
+		self.keyboard = KeyBoard(self)
 		self.hud = Hud(self)
-		self.keyboard = KeyBoard()
-		self.visual_components.append(self.keyboard)
+		font = Application().asset_manager.get("text")
+		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("light_green")]
+		self.carNumber = DigitalBox(10,10,20,10, font, "", color[1], color[2], color[0], color[0])
+  
 
 
 	def unload(self) -> None:
@@ -24,7 +28,7 @@ class FuelSelection(Scene):
 		self.visual_components.clear()
 
 	def handle_event(self) -> None:
-		...
+		self.event_dispatcher.notify()
 
 	def handle_update(self) -> None:
 		self.hud.update()

@@ -6,6 +6,7 @@ from Observer import Observer
 from Event import Event
 from Label import Label
 from Color import Color
+from ctypes import byref
 
 class Button(VisualComponent, Observer):
 	def __init__(self, x: int, y: int, x_Label : int, y_Label : int , width: int, height: int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color, event_type: int, renderer: sdl2.SDL_Renderer) -> None:
@@ -14,7 +15,7 @@ class Button(VisualComponent, Observer):
 		self.bg_color = background_color
 		self.ho_color = hovered_color
 		self.br_color = border_color
-		self.is_hovered = False
+		self.hover = False
 		self.renderer = renderer
 		self.label = Label(x, y, font, text_color, text, renderer)
 		self.label.set_position(x_Label, y_Label)
@@ -24,15 +25,14 @@ class Button(VisualComponent, Observer):
 		self.label.set_position(self.rectangle.x + (self.rectangle.w - self.label.get_width()) // 2, self.rectangle.y + (self.rectangle.h - self.label.get_height()) // 2)
 
 	def notification(self) -> None:
-		et = Event.get_type()
-		if et == sdl2.SDL_FINGERUP:
-			tf = Event.get_finger_up()
-			win_w, win_h = Event.get_window_size(self.window)
-			tx = int(tf.x * win_w)
-			ty = int(tf.y * win_h)
-			rx, ry, rw, rh = (self.rectangle.x, self.rectangle.y, self.rectangle.w, self.rectangle.h)
-			if rx <= tx < rx + rw and ry <= ty < ry + rh:
+		if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN:
+			mx, my = Event.getMouseClicX(), Event.getMouseClicY()
+			mouse_point = sdl2.SDL_Point(mx, my)
+			self.hover = bool(sdl2.SDL_PointInRect(mouse_point, self.rectangle))
+			if self.hover:
 				Event.push(self.event_type)
+		elif Event.get_type() == sdl2.SDL_MOUSEBUTTONUP:
+				self.hover = False
     
 	def change_text(self, text: str) -> None:
 		self.label.change_text(text)
@@ -42,7 +42,7 @@ class Button(VisualComponent, Observer):
 		self.label.change_color(color)
 
 	def draw(self) -> None:
-		col = self.ho_color if self.is_hovered else self.bg_color
+		col = self.ho_color if self.hover else self.bg_color
 		r, g, b, a = col.to_tuple()
 		sdl2.SDL_SetRenderDrawBlendMode(self.renderer, sdl2.SDL_BLENDMODE_BLEND)
 		x1 = self.rectangle.x

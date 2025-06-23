@@ -20,7 +20,7 @@ class Menu(Scene):
 		self.hud = Hud(self)
 		w = sdl2.c_int()
 		h = sdl2.c_int()
-		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy")]
+		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("light_green")]
 		font = Application().asset_manager.get("text")
 		font2 = Application().asset_manager.get("title")
 		buttonTitles: list[str] = ["Fill Car", "Fill Bowser", "Utilities", "Drain Car", "Drain Bowser", "Fuel Selection","Manual", "Vitals", "Empty Hoses"]
@@ -47,9 +47,11 @@ class Menu(Scene):
 			row = i // 3
 			x = int(((Application().window_width  - (Application().window_width * 0.8)) / 2) + col * btn_w_t + ((btn_w_t - btn_w) / 2))
 			y = int(((Application().window_height - (Application().window_height * 0.6)) / 2) + row * btn_h_t + ((btn_h_t - btn_h) / 2))
-			self.visual_components.append(Button(x, y, x + (btn_w - label_w) // 2, y + 15, btn_w, btn_h, font, buttonTitles[i], color[1], color[1], color[0], color[0], buttonEvents[i], Application()._renderer))
+			self.visual_components.append(Button(x, y, x + (btn_w - label_w) // 2, y + 15, btn_w, btn_h, font, buttonTitles[i], color[1], color[2], color[0], color[0], buttonEvents[i], Application()._renderer))
+			self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.visual_components[-1])
+			self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONUP, self.visual_components[-1])
 		sdlttf.TTF_SizeUTF8(font2.get_ttf_font(), "HOME".encode("utf-8"), w, h)
-		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[1], "HOME", Application()._renderer))
+		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "HOME", Application()._renderer))
 		self.visual_components.append(Image(194, 204, 214, 85, fill_car.get_texture()))
 		self.visual_components.append(Image(540, 200, 196, 90, fill_bowser.get_texture()))
 		self.visual_components.append(Image(889, 206, 188, 83, utilities.get_texture()))
@@ -65,7 +67,7 @@ class Menu(Scene):
 		self.visual_components.clear()
   
 	def handle_event(self) -> None:
-		...
+		self.event_dispatcher.notify()
   
 	def handle_update(self) -> None:
 		self.hud.update()

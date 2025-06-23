@@ -62,8 +62,8 @@ class Event:
 
 	@staticmethod
 	def getMouseClicX() -> int:
-		return sdl2.sdlEvent.button.x
+		return Event._sdl_event.button.x
 
 	@staticmethod
-	def getMouseClickY() -> int:
-		return sdl2.SDL_Event.button.y
+	def getMouseClicY() -> int:
+		return Event._sdl_event.button.y
