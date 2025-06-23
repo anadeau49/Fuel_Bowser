@@ -59,3 +59,11 @@ class Event:
 		h = sdl2.c_int()
 		sdl2.SDL_GetWindowSize(window, w, h)
 		return (w.value, h.value)
+
+	@staticmethod
+	def getMouseClicX() -> int:
+		return sdl2.sdlEvent.button.x
+
+	@staticmethod
+	def getMouseClickY() -> int:
+		return sdl2.SDL_Event.button.y
