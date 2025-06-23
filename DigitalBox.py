@@ -17,7 +17,7 @@ class DigitalBox(VisualComponent):
     self.label = Label(x, y, font, text_color, self.text, Application()._renderer)
     sdl2.SDL_StartTextInput()
     
-  def notification() -> None:
+  def notification(self) -> None:
     if Event.get_type() == sdl2.DL_MOUSEBUTTONDOWN:
       mx, my = Event.getMouseClicX(), Event.getMouseClicY()
       mouse_point = sdl2.SDL_Point(mx, my)
