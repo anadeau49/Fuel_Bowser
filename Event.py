@@ -1,5 +1,6 @@
 import sdl2
 from EventsCode import EventsCode
+import ctypes
 
 class Event:
 	_sdl_event = sdl2.SDL_Event()
@@ -22,14 +23,15 @@ class Event:
 
 	@staticmethod
 	def get_text_input() -> str:
-		return Event._sdl_event.text.text.decode('utf-8')
+		return Event._sdl_event.text.text.decode('utf-8')[0]
 
 	@staticmethod
 	def push(event_code: EventsCode, window_id: int = 242) -> None:
-		Event._sdl_event.type = sdl2.SDL_USEREVENT
-		Event._sdl_event.user.windowID = window_id
-		Event._sdl_event.user.code = int(event_code)
-		sdl2.SDL_PushEvent(Event._sdl_event)
+		if event_code:	
+			Event._sdl_event.type = sdl2.SDL_USEREVENT
+			Event._sdl_event.user.windowID = window_id
+			Event._sdl_event.user.code = int(event_code)
+			sdl2.SDL_PushEvent(Event._sdl_event)
 
 	@staticmethod
 	def get_event_code() -> int:
@@ -67,3 +69,24 @@ class Event:
 	@staticmethod
 	def getMouseClicY() -> int:
 		return Event._sdl_event.button.y
+
+	@staticmethod
+	def setKey(key_code: int, label_text: str = "") -> None:
+		scancode = sdl2.SDL_GetScancodeFromKey(key_code)
+		Event._sdl_event.type = sdl2.SDL_KEYDOWN
+		Event._sdl_event.key.state = sdl2.SDL_PRESSED
+		Event._sdl_event.key.repeat = 0
+		Event._sdl_event.key.keysym.sym = key_code
+		Event._sdl_event.key.keysym.scancode  = scancode
+		Event._sdl_event.key.keysym.mod = 0
+		sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
+  
+		Event._sdl_event.type = sdl2.SDL_KEYUP
+		Event._sdl_event.key.state = sdl2.SDL_RELEASED
+		sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
+
+		if len(label_text) == 1:        
+			Event._sdl_event.type = sdl2.SDL_TEXTINPUT
+			raw = label_text.encode()[:31] 
+			Event._sdl_event.text.text = raw + b'\0' * (32 - len(raw))
+			sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
