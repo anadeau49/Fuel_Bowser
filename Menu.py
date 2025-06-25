@@ -51,7 +51,7 @@ class Menu(Scene):
 			self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.visual_components[-1])
 			self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONUP, self.visual_components[-1])
 		sdlttf.TTF_SizeUTF8(font2.get_ttf_font(), "HOME".encode("utf-8"), w, h)
-		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "HOME", Application()._renderer))
+		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "HOME", Application()._renderer, 0))
 		self.visual_components.append(Image(194, 204, 214, 85, fill_car.get_texture()))
 		self.visual_components.append(Image(540, 200, 196, 90, fill_bowser.get_texture()))
 		self.visual_components.append(Image(889, 206, 188, 83, utilities.get_texture()))

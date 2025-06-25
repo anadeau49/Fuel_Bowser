@@ -1,8 +1,8 @@
 from VisualComponent import VisualComponent
 from Color import Color
 import sdl2
-from Label            import Label
-from Application      import Application
+from Label import Label
+from Application import Application
 from Event import Event
 import sdl2.sdlgfx as gfx
 import sdl2.sdlttf as ttf
@@ -16,27 +16,19 @@ class DigitalBox(VisualComponent):
     self.hover = False
     self.font = font
     self.text = str(" ")
-    self.label = Label(x, y, font, text_color, self.text, Application()._renderer)
+    self.label = Label(x, y, font, text_color, self.text, Application()._renderer, 1)
     
   def notification(self) -> None:
     if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN:
       mx, my = Event.getMouseClicX(), Event.getMouseClicY()
       mouse_point = sdl2.SDL_Point(mx, my)
-      self.hover = bool(sdl2.SDL_PointInRect(mouse_point, self.rectangle))
-    w = ttf.c_int()
-    h = ttf.c_int()
-    if (self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT):
-      char = Event.get_text_input()
-      texte = self.text + char
-      ttf.TTF_SizeUTF8(self.font.get_ttf_font(), texte.encode("utf-8"), w, h)
-      if char.isdigit():          
-        if w.value <= self.rectangle.w:
-          self.text += char
-          self.label.change_text(self.text)
-    elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and Event.get_event_code() == sdl2.SDLK_BACKSPACE and self.text:
-      self.text = self.text[:-1]
-      self.label.change_text(self.text if self.text else " ")
-    
+      if sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is False:
+        self.hover = True
+        self.label.hover = True
+      elif sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is True:
+        self.hover = False
+        self.label.hover = False
+  
   def draw(self) -> None:
     col = self.ho_color if self.hover else self.bg_color
     r, g, b, a = col.to_tuple()
@@ -49,6 +41,4 @@ class DigitalBox(VisualComponent):
     gfx.roundedBoxRGBA(Application()._renderer, x1, y1, x2, y2, radius, r, g, b, a)  
     br, bg, bb, ba = self.br_color.to_tuple()
     gfx.roundedRectangleRGBA(Application()._renderer, x1, y1, x2, y2, radius, br, bg, bb, ba)
-    self.label.draw()
-
-      
+    self.label.draw()   

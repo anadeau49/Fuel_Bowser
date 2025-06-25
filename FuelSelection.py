@@ -19,10 +19,10 @@ class FuelSelection(Scene):
 		self.hud = Hud(self)
 		font = Application().asset_manager.get("text")
 		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("light_green")]
-		self.visual_components.append(DigitalBox(50,50,100,20, font, " ", color[1], color[2], color[0], color[0]))
-		self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.visual_components[-1])
-		self.event_dispatcher.bind(sdl2.SDL_KEYDOWN, self.visual_components[-1])
-		self.event_dispatcher.bind(sdl2.SDL_TEXTINPUT, self.visual_components[-1])
+		self.box = DigitalBox(50,50,100,20, font, " ", color[1], color[2], color[0], color[0])
+		self.visual_components.append(self.box)
+		self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.box)
+		self.event_dispatcher.bind(sdl2.SDL_TEXTINPUT, self.box.label)
   
 	def unload(self) -> None:
 		self.event_dispatcher.clear()

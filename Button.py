@@ -15,7 +15,7 @@ class Button(VisualComponent, Observer):
 		self.br_color = border_color
 		self.hover = False
 		self.renderer = renderer
-		self.label = Label(x, y, font, text_color, text, renderer)
+		self.label = Label(x, y, font, text_color, text, renderer, 0)
 		self.label.set_position(x_Label, y_Label)
 
 	def set_position(self, x: int, y: int) -> None:
@@ -30,7 +30,7 @@ class Button(VisualComponent, Observer):
 			if self.hover:
 				Event.push(self.event_type)
 		elif Event.get_type() == sdl2.SDL_MOUSEBUTTONUP:
-				self.hover = False
+			self.hover = False
     
 	def change_text(self, text: str) -> None:
 		self.label.change_text(text)

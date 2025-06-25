@@ -2,17 +2,15 @@ from typing import List
 from Observer import Observer
 
 class Observable:
-    _observers: List[Observer] = []
+    def __init__(self):
+        self._observers: set[Observer] = set()
 
-    @classmethod
-    def subscribe(cls, observer: Observer) -> None:
-        cls._observers.append(observer)
+    def subscribe(self, observer: Observer) -> None:
+        self._observers.add(observer)
 
-    @classmethod
-    def unsubscribe(cls, observer: Observer) -> None:
-        cls._observers.remove(observer)
+    def unsubscribe(self, observer: Observer) -> None:
+        self._observers.discard(observer)
 
-    @classmethod
-    def notify(cls) -> None:
-        for observer in list(cls._observers):
+    def notify(self) -> None:
+        for observer in self._observers:
             observer.notification()

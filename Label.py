@@ -4,9 +4,11 @@ from typing import Tuple
 from VisualComponent import VisualComponent
 from Color import Color
 from Font import Font
+import sdl2.sdlttf as ttf
+from Event import Event
 
 class Label(VisualComponent):
-	def __init__(self, x: int, y: int, font: Font, color: Color, text: str, renderer: sdl2.SDL_Renderer) -> None:
+	def __init__(self, x: int, y: int, font: Font, color: Color, text: str, renderer: sdl2.SDL_Renderer, type : int) -> None:
 		r, g, b, a = color.to_tuple()
 		sdl_color = sdl2.SDL_Color(r, g, b, a)
 		surface = sdlttf.TTF_RenderUTF8_Blended(font.get_ttf_font(), text.encode("utf-8"), sdl_color)
@@ -17,16 +19,18 @@ class Label(VisualComponent):
 		super().__init__(x, y, w.value, h.value)
 		self._texture = tex
 		self.renderer = renderer
-		self._text = text
-		self._font = font
+		self.text = text
+		self.font = font
 		self._color = sdl_color
+		self.type = type
+		self.hover = False
 
 	def get_text(self) -> str:
-		return self._text
+		return self.text
 
 	def change_text(self, new_text: str) -> None:
-		self._text = new_text
-		surface = sdlttf.TTF_RenderUTF8_Blended(self._font.get_ttf_font(), new_text.encode("utf-8"), self._color)
+		self.text = new_text
+		surface = sdlttf.TTF_RenderUTF8_Blended(self.font.get_ttf_font(), new_text.encode("utf-8"), self._color)
 		tex = sdl2.SDL_CreateTextureFromSurface(self.renderer, surface)
 		w = sdl2.c_int(surface.contents.w)
 		h = sdl2.c_int(surface.contents.h)
@@ -38,10 +42,20 @@ class Label(VisualComponent):
 
 	def change_color(self, new_color: Color) -> None:
 		self._color = new_color
-		self.change_text(self._text)
+		self.change_text(self.text)
 
 	def notification(self) -> None:
-		...
+		if self.type == 1:
+			if (self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < 5 and Event.get_text_input().isdigit()):
+				char = Event.get_text_input()         
+				self.text += char
+				self.change_text(self.text)
+			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and Event.get_event_code() == sdl2.SDLK_BACKSPACE and self.text:
+				self.text = self.text[:-1]
+				self.change_text(self.text if self.text else " ")
+		if self.type == 2:
+			...
+    
 
 	def draw(self) -> None:
 		dst = sdl2.SDL_Rect(self.rectangle.x, self.rectangle.y, self.rectangle.w, self.rectangle.h)

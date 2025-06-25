@@ -4,10 +4,11 @@ import ctypes
 
 class Event:
 	_sdl_event = sdl2.SDL_Event()
-
+	destination_buffer = ctypes.create_string_buffer(1)
+ 
 	@staticmethod
 	def poll() -> bool:
-		return bool(sdl2.SDL_PollEvent(Event._sdl_event))
+		return bool(sdl2.SDL_PollEvent(ctypes.byref(Event._sdl_event)))
 
 	@staticmethod
 	def get_type() -> int:
@@ -23,7 +24,7 @@ class Event:
 
 	@staticmethod
 	def get_text_input() -> str:
-		return Event._sdl_event.text.text.decode('utf-8')[0]
+		return Event.destination_buffer.value.decode('utf-8')
 
 	@staticmethod
 	def push(event_code: EventsCode, window_id: int = 242) -> None:
@@ -71,22 +72,14 @@ class Event:
 		return Event._sdl_event.button.y
 
 	@staticmethod
-	def setKey(key_code: int, label_text: str = "") -> None:
-		scancode = sdl2.SDL_GetScancodeFromKey(key_code)
-		Event._sdl_event.type = sdl2.SDL_KEYDOWN
-		Event._sdl_event.key.state = sdl2.SDL_PRESSED
-		Event._sdl_event.key.repeat = 0
-		Event._sdl_event.key.keysym.sym = key_code
-		Event._sdl_event.key.keysym.scancode  = scancode
-		Event._sdl_event.key.keysym.mod = 0
-		sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
-  
-		Event._sdl_event.type = sdl2.SDL_KEYUP
-		Event._sdl_event.key.state = sdl2.SDL_RELEASED
-		sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
-
-		if len(label_text) == 1:        
+	def setKey(char) -> None: 
+		if len(char) == 5:
+			char = ' '
+		if len(char) == 1:      
+			raw = char.encode('utf-8') 
+			source_buffer = ctypes.create_string_buffer(raw)
 			Event._sdl_event.type = sdl2.SDL_TEXTINPUT
-			raw = label_text.encode()[:31] 
-			Event._sdl_event.text.text = raw + b'\0' * (32 - len(raw))
+			ctypes.memset(Event.destination_buffer, 0, 1)
+			ctypes.memmove(Event.destination_buffer, source_buffer, 1)
 			sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
+    

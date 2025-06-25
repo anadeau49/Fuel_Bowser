@@ -11,7 +11,8 @@ class EventDispatcher:
 	def bind(cls, event_type: int, observer: Observer) -> None:
 		if event_type not in cls._events:
 			cls._events[event_type] = Observable()
-		cls._events[event_type].subscribe(observer)
+		if observer not in cls._events[event_type]._observers:
+			cls._events[event_type].subscribe(observer)
 
 	@classmethod
 	def unbind(cls, event_type: int, observer: Observer) -> None:

@@ -12,7 +12,7 @@ class Key(Button):
 	def notification(self) -> None:
 		super().notification()
 		if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN and self.hover and not self.pressed:
-			Event.setKey(self.key_code, self.label.get_text())
+			Event.setKey(self.label.get_text())
 			self.pressed = True
 		elif Event.get_type() == sdl2.SDL_MOUSEBUTTONUP and self.pressed:
 			self.pressed = False
