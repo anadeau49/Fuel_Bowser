@@ -15,7 +15,7 @@ class Button(VisualComponent, Observer):
 		self.br_color = border_color
 		self.hover = False
 		self.renderer = renderer
-		self.label = Label(x, y, font, text_color, text, renderer, 0)
+		self.label = Label(x, y, font, text_color, text, renderer, 0, 0)
 		self.label.set_position(x_Label, y_Label)
 
 	def set_position(self, x: int, y: int) -> None:

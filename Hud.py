@@ -17,7 +17,7 @@ class Hud():
 		logo = Application().asset_manager.get("logo")
 		scene.visual_components.append(Image(410, 625, 466, 176, logo.get_texture()))
 		sdlttf.TTF_SizeUTF8(font.get_ttf_font(), "2020-20-20   00:00:00".encode("utf-8"), w, h)
-		self.date_Label = Label((Application().window_width - w.value) // 2, 30, font, color[0], datetime.now().strftime("%Y-%m-%d   %H:%M:%S"), Application()._renderer, 0)
+		self.date_Label = Label((Application().window_width - w.value) // 2, 30, font, color[0], datetime.now().strftime("%Y-%m-%d   %H:%M:%S"), Application()._renderer, 0, 0)
 		scene.visual_components.append(self.date_Label)
   
 	def update(self) -> None:

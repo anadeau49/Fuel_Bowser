@@ -8,7 +8,7 @@ import sdl2.sdlttf as ttf
 from Event import Event
 
 class Label(VisualComponent):
-	def __init__(self, x: int, y: int, font: Font, color: Color, text: str, renderer: sdl2.SDL_Renderer, type : int) -> None:
+	def __init__(self, x: int, y: int, font: Font, color: Color, text: str, renderer: sdl2.SDL_Renderer, type : int, max) -> None:
 		r, g, b, a = color.to_tuple()
 		sdl_color = sdl2.SDL_Color(r, g, b, a)
 		surface = sdlttf.TTF_RenderUTF8_Blended(font.get_ttf_font(), text.encode("utf-8"), sdl_color)
@@ -24,6 +24,7 @@ class Label(VisualComponent):
 		self._color = sdl_color
 		self.type = type
 		self.hover = False
+		self.max = max
 
 	def get_text(self) -> str:
 		return self.text
@@ -50,11 +51,17 @@ class Label(VisualComponent):
 				char = Event.get_text_input()         
 				self.text += char
 				self.change_text(self.text)
-			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and Event.get_event_code() == sdl2.SDLK_BACKSPACE and self.text:
+			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and self.text:
 				self.text = self.text[:-1]
 				self.change_text(self.text if self.text else " ")
 		if self.type == 2:
-			...
+			if (self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < self.max and Event.get_text_input().isdigit() is False):
+				char = Event.get_text_input()         
+				self.text += char
+				self.change_text(self.text)
+			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and self.text:
+				self.text = self.text[:-1]
+				self.change_text(self.text if self.text else " ")
     
 
 	def draw(self) -> None:
