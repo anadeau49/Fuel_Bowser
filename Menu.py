@@ -53,7 +53,7 @@ class Menu(Scene):
 			self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.visual_components[-1])
 			self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONUP, self.visual_components[-1])
 		sdlttf.TTF_SizeUTF8(font2.get_ttf_font(), "HOME".encode("utf-8"), w, h)
-		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "HOME", Application()._renderer, 0, 0))
+		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "HOME", Application()._renderer, 0, 0, None))
 		self.visual_components.append(Image(194, 204, 214, 85, fill_car.get_texture()))
 		self.visual_components.append(Image(540, 200, 196, 90, fill_bowser.get_texture()))
 		self.visual_components.append(Image(889, 206, 188, 83, utilities.get_texture()))
@@ -72,10 +72,6 @@ class Menu(Scene):
 		if Event.get_type() == sdl2.SDL_USEREVENT:
 			if Event.get_event_code() == EventsCode.OPEN_FUEL_SELECTION_SCENE:
 				Application().scene_manager.transition_to_scene(TransitType.PUSH, "FuelSelection")
-				if not sdl2.SDL_IsTextInputActive():
-					print("Text input is OFF right now")
-				if sdl2.SDL_IsTextInputActive():
-					print("active")
 		else:
 			self.event_dispatcher.notify()
   

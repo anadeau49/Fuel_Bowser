@@ -29,6 +29,7 @@ def main():
     app.asset_manager.add("vitals", Texture("assets/textures/vitals.png"))
     app.asset_manager.add("empty_hoses", Texture("assets/textures/empty_hoses.png"))
     app.asset_manager.add("logo", Texture("assets/textures/logo.png"))
+    app.asset_manager.add("return_arrow", Texture("assets/textures/return_arrow.png"))
         
     app.scene_manager.add_scene("FuelSelection", FuelSelection())
     app.scene_manager.add_scene("Menu", Menu())

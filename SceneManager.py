@@ -1,6 +1,7 @@
 from enum import Enum
 from typing import ClassVar, Dict, List, Optional
 from Scene import Scene
+import sdl2
 
 class TransitType(Enum):
 	TRANSIT = 1
@@ -28,26 +29,28 @@ class SceneManager:
 		if scene is not None:
 			scene.load()
 			cls._loaded_scenes.append(scene)
+			scene.on_enter()
 
 	@classmethod
 	def _pop_and_unload_scene(cls) -> None:
 		if cls._loaded_scenes:
 			scene = cls._loaded_scenes.pop()
+			scene.on_exit()
 			scene.unload()
 
 	@classmethod
 	def transition_to_scene(cls, transit_type: TransitType, name: str = "") -> None:
-		if transit_type == TransitType.TRANSIT:
+		if transit_type is TransitType.TRANSIT:
 			cls._pop_and_unload_scene()
 			cls._push_and_load_scene(name)
-		elif transit_type == TransitType.PUSH:
+		elif transit_type is TransitType.PUSH:
 			cls._push_and_load_scene(name)
-		elif transit_type == TransitType.POP:
+		elif transit_type is TransitType.POP:
 			cls._pop_and_unload_scene()
-		if len(cls._loaded_scenes) > 0:
-			cls._active_scene = cls._loaded_scenes[-1]
-		else:
-			cls._active_scene = None
+		cls._active_scene = cls._loaded_scenes[-1] if cls._loaded_scenes else None
+		sdl2.SDL_FlushEvents(sdl2.SDL_TEXTEDITING, sdl2.SDL_TEXTINPUT)
+		if not sdl2.SDL_IsTextInputActive():
+			sdl2.SDL_StartTextInput()
 
 	@classmethod
 	def get_active_scene(cls) -> Optional[Scene]:

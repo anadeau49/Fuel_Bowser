@@ -8,7 +8,7 @@ import sdl2.sdlgfx as gfx
 import sdl2.sdlttf as ttf
 
 class DigitalBox(VisualComponent):
-  def __init__(self, x : int, y : int, w : int, h : int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color, type, max) -> None:
+  def __init__(self, x : int, y : int, w : int, h : int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color, type, max, index) -> None:
     super().__init__(x, y, w, h) 
     self.bg_color = background_color
     self.ho_color = hovered_color
@@ -17,7 +17,7 @@ class DigitalBox(VisualComponent):
     self.font = font
     self.text = str(" ")
     self.type = type
-    self.label = Label(x, y, font, text_color, self.text, Application()._renderer, type, max)
+    self.label = Label(x, y, font, text_color, self.text, Application()._renderer, type, max, index)
     
   def notification(self) -> None:
     if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN:

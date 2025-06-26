@@ -7,6 +7,7 @@ class Scene(ABC):
 	def __init__(self):
 		self.visual_components: List[VisualComponent] = []
 		self.event_dispatcher = EventDispatcher()
+		self._loaded = False
 
 	@abstractmethod
 	def load(self) -> None:
@@ -32,3 +33,9 @@ class Scene(ABC):
 	def handle_refresh(self) -> None:
 		"""Redraw or refresh the scene."""
 		...
+  
+	def on_enter(self) -> None:
+		self.event_dispatcher.enable()
+  
+	def on_exit(self) -> None:
+		self.event_dispatcher.disable()

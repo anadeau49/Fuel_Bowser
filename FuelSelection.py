@@ -10,6 +10,9 @@ from Hud import Hud
 from KeyBoard import KeyBoard
 from DigitalBox import DigitalBox
 from typing import List
+from Button import Button
+from EventsCode import EventsCode
+from Settings import settings
 
 class FuelSelection(Scene):
 	def __init__(self):
@@ -23,25 +26,26 @@ class FuelSelection(Scene):
 		h = sdl2.c_int()
 		font = Application().asset_manager.get("text")
 		font2 = Application().asset_manager.get("title")
+		return_arrow = Application().asset_manager.get("return_arrow")
 		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("light_green")]
-		self.box1 = DigitalBox(20,180,70,30, font, " ", color[1], color[2], color[0], color[0], 1, 5)
-		self.box2 = DigitalBox(20,220,70,30, font, " ", color[1], color[2], color[0], color[0], 1, 5)
-		self.box3 = DigitalBox(20,260,70,30, font, " ", color[1], color[2], color[0], color[0], 1, 5)
-		self.box4 = DigitalBox(120,180,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box5 = DigitalBox(120,220,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box6 = DigitalBox(120,260,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box7 = DigitalBox(520,180,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box8 = DigitalBox(520,220,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box9 = DigitalBox(520,260,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box10 = DigitalBox(800,180,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box11 = DigitalBox(800,220,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box12 = DigitalBox(800,260,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20)
-		self.box13 = DigitalBox(1080,180,150,30, font, " ", color[1], color[2], color[0], color[0], 2, 10)
-		self.box14 = DigitalBox(1080,220,150,30, font, " ", color[1], color[2], color[0], color[0], 2, 10)
-		self.box15 = DigitalBox(1080,260,150,30, font, " ", color[1], color[2], color[0], color[0], 2, 10)
-		self.box16 = DigitalBox(400,180,80,30, font, " ", color[1], color[2], color[0], color[0], 1, 6)
-		self.box17 = DigitalBox(400,220,80,30, font, " ", color[1], color[2], color[0], color[0], 1, 6)
-		self.box18 = DigitalBox(400,260,80,30, font, " ", color[1], color[2], color[0], color[0], 1, 6)
+		self.box1 = DigitalBox(20,180,70,30, font, " ", color[1], color[2], color[0], color[0], 1, 5, 0)
+		self.box2 = DigitalBox(20,220,70,30, font, " ", color[1], color[2], color[0], color[0], 1, 5, 1)
+		self.box3 = DigitalBox(20,260,70,30, font, " ", color[1], color[2], color[0], color[0], 1, 5, 2)
+		self.box4 = DigitalBox(120,180,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 3)
+		self.box5 = DigitalBox(120,220,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 4)
+		self.box6 = DigitalBox(120,260,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 5)
+		self.box7 = DigitalBox(520,180,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 6)
+		self.box8 = DigitalBox(520,220,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 7)
+		self.box9 = DigitalBox(520,260,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 8)
+		self.box10 = DigitalBox(800,180,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 9)
+		self.box11 = DigitalBox(800,220,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 10)
+		self.box12 = DigitalBox(800,260,250,30, font, " ", color[1], color[2], color[0], color[0], 2, 20, 11)
+		self.box13 = DigitalBox(1080,180,150,30, font, " ", color[1], color[2], color[0], color[0], 2, 10, 12)
+		self.box14 = DigitalBox(1080,220,150,30, font, " ", color[1], color[2], color[0], color[0], 2, 10, 13)
+		self.box15 = DigitalBox(1080,260,150,30, font, " ", color[1], color[2], color[0], color[0], 2, 10, 14)
+		self.box16 = DigitalBox(400,180,80,30, font, " ", color[1], color[2], color[0], color[0], 1, 6, 15)
+		self.box17 = DigitalBox(400,220,80,30, font, " ", color[1], color[2], color[0], color[0], 1, 6, 16)
+		self.box18 = DigitalBox(400,260,80,30, font, " ", color[1], color[2], color[0], color[0], 1, 6, 17)
 		self.visual_components.append(self.box1)
 		self.visual_components.append(self.box2)
 		self.visual_components.append(self.box3)
@@ -133,13 +137,17 @@ class FuelSelection(Scene):
 		self.event_dispatcher.bind(sdl2.SDL_TEXTINPUT, self.box18.label)
 		self.event_dispatcher.bind(sdl2.SDL_KEYDOWN, self.box18.label)
 		sdlttf.TTF_SizeUTF8(font2.get_ttf_font(), "SELECTION".encode("utf-8"), w, h)
-		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "SELECTION", Application()._renderer, 0, 0))
-		self.visual_components.append(Label(20, 150, font, color[0], "Car # :", Application()._renderer, 0, 0))
-		self.visual_components.append(Label(120, 150, font, color[0], "Fuel Type :", Application()._renderer, 0, 0))
-		self.visual_components.append(Label(400, 150, font, color[0], "(lb/l) :", Application()._renderer, 0, 0))
-		self.visual_components.append(Label(520, 150, font, color[0], "Driver :", Application()._renderer, 0, 0))
-		self.visual_components.append(Label(800, 150, font, color[0], "Serie :", Application()._renderer, 0, 0))
-		self.visual_components.append(Label(1080, 150, font, color[0], "Track :", Application()._renderer, 0, 0))
+		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "SELECTION", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Label(20, 150, font, color[0], "Car # :", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Label(120, 150, font, color[0], "Fuel Type :", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Label(400, 150, font, color[0], "(lb/l) :", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Label(520, 150, font, color[0], "Driver :", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Label(800, 150, font, color[0], "Serie :", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Label(1080, 150, font, color[0], "Track :", Application()._renderer, 0, 0, None))
+		self.visual_components.append(Button(15,720,10,700,59,39,font, " ", color[1], color[1], color[1], color[1], EventsCode.PREVIOUS_SCENE, Application()._renderer))
+		self.visual_components.append(Image(15,720,59,39,return_arrow.get_texture()))
+		for idx, bx in enumerate(self.boxes):
+			bx.label.change_text(settings["box_texts"][idx])
   
 	def handleMouseClick(self) -> None:
 		for idx, bx in enumerate(self.boxes):
