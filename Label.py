@@ -47,7 +47,7 @@ class Label(VisualComponent):
 
 	def notification(self) -> None:
 		if self.type == 1:
-			if (self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < 5 and Event.get_text_input().isdigit()):
+			if self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < self.max and (Event.get_text_input().isdigit() or Event.get_text_input() == ','):
 				char = Event.get_text_input()         
 				self.text += char
 				self.change_text(self.text)
@@ -55,7 +55,7 @@ class Label(VisualComponent):
 				self.text = self.text[:-1]
 				self.change_text(self.text if self.text else " ")
 		if self.type == 2:
-			if (self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < self.max and Event.get_text_input().isdigit() is False):
+			if self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < self.max:
 				char = Event.get_text_input()         
 				self.text += char
 				self.change_text(self.text)

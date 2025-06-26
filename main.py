@@ -32,7 +32,7 @@ def main():
         
     app.scene_manager.add_scene("FuelSelection", FuelSelection())
     app.scene_manager.add_scene("Menu", Menu())
-    app.scene_manager.transition_to_scene(TransitType.PUSH, "FuelSelection")
+    app.scene_manager.transition_to_scene(TransitType.PUSH, "Menu")
     app.start()
 
 if __name__ == "__main__":

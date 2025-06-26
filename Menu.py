@@ -10,6 +10,8 @@ import sdl2
 import sdl2.sdlttf as sdlttf
 from datetime import datetime
 from Hud import Hud
+from Event import Event
+from SceneManager import TransitType
 
 
 class Menu(Scene):
@@ -67,7 +69,15 @@ class Menu(Scene):
 		self.visual_components.clear()
   
 	def handle_event(self) -> None:
-		self.event_dispatcher.notify()
+		if Event.get_type() == sdl2.SDL_USEREVENT:
+			if Event.get_event_code() == EventsCode.OPEN_FUEL_SELECTION_SCENE:
+				Application().scene_manager.transition_to_scene(TransitType.PUSH, "FuelSelection")
+				if not sdl2.SDL_IsTextInputActive():
+					print("Text input is OFF right now")
+				if sdl2.SDL_IsTextInputActive():
+					print("active")
+		else:
+			self.event_dispatcher.notify()
   
 	def handle_update(self) -> None:
 		self.hud.update()
