@@ -2,7 +2,6 @@ from Scene import Scene
 from Application import Application
 from Color import Color
 from Image import Image
-from datetime import datetime
 import sdl2.sdlttf as sdlttf
 from Label import Label
 import sdl2
@@ -13,6 +12,9 @@ from typing import List
 from Button import Button
 from EventsCode import EventsCode
 from Settings import settings
+from SceneManager import TransitType
+import sdl2
+from Event import Event
 
 class FuelSelection(Scene):
 	def __init__(self):
@@ -145,9 +147,10 @@ class FuelSelection(Scene):
 		self.visual_components.append(Label(800, 150, font, color[0], "Serie :", Application()._renderer, 0, 0, None))
 		self.visual_components.append(Label(1080, 150, font, color[0], "Track :", Application()._renderer, 0, 0, None))
 		self.visual_components.append(Button(15,720,10,700,59,39,font, " ", color[1], color[1], color[1], color[1], EventsCode.PREVIOUS_SCENE, Application()._renderer))
+		self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.visual_components[-1])
 		self.visual_components.append(Image(15,720,59,39,return_arrow.get_texture()))
-		for idx, bx in enumerate(self.boxes):
-			bx.label.change_text(settings["box_texts"][idx])
+		for bx in self.boxes:
+			bx.label.change_text(settings["box_texts"][bx.index])
   
 	def handleMouseClick(self) -> None:
 		for idx, bx in enumerate(self.boxes):
@@ -164,6 +167,9 @@ class FuelSelection(Scene):
 		self.visual_components.clear()
 
 	def handle_event(self) -> None:
+		if Event.get_type() == sdl2.SDL_USEREVENT:
+			if Event.get_event_code() == EventsCode.PREVIOUS_SCENE:
+				Application().scene_manager.transition_to_scene(TransitType.TRANSIT, "Menu")
 		self.handleMouseClick()
 		self.event_dispatcher.notify()
 

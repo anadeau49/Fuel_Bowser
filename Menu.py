@@ -12,6 +12,7 @@ from datetime import datetime
 from Hud import Hud
 from Event import Event
 from SceneManager import TransitType
+from Settings import settings
 
 
 class Menu(Scene):
@@ -22,7 +23,7 @@ class Menu(Scene):
 		self.hud = Hud(self)
 		w = sdl2.c_int()
 		h = sdl2.c_int()
-		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("light_green")]
+		color : list[Color] = [Application().asset_manager.get("white"), Application().asset_manager.get("navy"), Application().asset_manager.get("light_green"), Application().asset_manager.get("orange"), Application().asset_manager.get("purple")]
 		font = Application().asset_manager.get("text")
 		font2 = Application().asset_manager.get("title")
 		buttonTitles: list[str] = ["Fill Car", "Fill Bowser", "Utilities", "Drain Car", "Drain Bowser", "Fuel Selection","Manual", "Vitals", "Empty Hoses"]
@@ -63,6 +64,7 @@ class Menu(Scene):
 		self.visual_components.append(Image(210, 528, 176, 83, manual.get_texture()))
 		self.visual_components.append(Image(550, 520, 190, 91, vitals.get_texture()))
 		self.visual_components.append(Image(930, 550, 110, 54, empty_hoses.get_texture()))
+		self.visual_components.append(Button(50,665,100,680,300,100,font, settings["box_texts"][3], color[4], color[4], color[4], color[0], EventsCode.SWITCH_FUEL, Application()._renderer))
 		
 	def unload(self) -> None:
 		self.event_dispatcher.clear()

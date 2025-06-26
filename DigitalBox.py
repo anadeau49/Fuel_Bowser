@@ -17,6 +17,7 @@ class DigitalBox(VisualComponent):
     self.font = font
     self.text = str(" ")
     self.type = type
+    self.index = index
     self.label = Label(x, y, font, text_color, self.text, Application()._renderer, type, max, index)
     
   def notification(self) -> None:

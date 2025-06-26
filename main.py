@@ -18,6 +18,7 @@ def main():
     app.asset_manager.add("navy", Color(0, 0, 50, 255))
     app.asset_manager.add("orange", Color(255, 165, 0, 255))
     app.asset_manager.add("light_green", Color(57, 255, 20, 255))
+    app.asset_manager.add("purple", Color(128, 0, 128, 255))
     
     app.asset_manager.add("fill_car", Texture("assets/textures/fill_car.png"))
     app.asset_manager.add("fill_bowser", Texture("assets/textures/fill_bowser.png"))
