@@ -9,14 +9,14 @@ from Texture import Texture
 def main():
     app = Application()
 
-    app.asset_manager.add("littleText", Font("assets/fonts/RobotoRegular.ttf", 10))
-    app.asset_manager.add("text", Font("assets/fonts/RobotoRegular.ttf", 24))
-    app.asset_manager.add("title", Font("assets/fonts/RobotoRegular.ttf", 48))
+    app.asset_manager.add("littleText", Font("assets/fonts/Formula1.ttf", 19))
+    app.asset_manager.add("text", Font("assets/fonts/Formula1.ttf", 24))
+    app.asset_manager.add("title", Font("assets/fonts/Formula1.ttf", 48))
     
     app.asset_manager.add("white", Color(255, 255, 255, 255))
     app.asset_manager.add("black", Color(0, 0, 0, 255))
     app.asset_manager.add("navy", Color(0, 0, 50, 255))
-    app.asset_manager.add("orange", Color(255, 165, 0, 255))
+    app.asset_manager.add("orange", Color(255, 90, 0, 255))
     app.asset_manager.add("light_green", Color(57, 255, 20, 255))
     app.asset_manager.add("purple", Color(128, 0, 128, 255))
     
@@ -32,8 +32,8 @@ def main():
     app.asset_manager.add("logo", Texture("assets/textures/logo.png"))
     app.asset_manager.add("return_arrow", Texture("assets/textures/return_arrow.png"))
         
-    app.scene_manager.add_scene("FuelSelection", FuelSelection())
-    app.scene_manager.add_scene("Menu", Menu())
+    app.scene_manager.add_scene("FuelSelection", FuelSelection)
+    app.scene_manager.add_scene("Menu", Menu)
     app.scene_manager.transition_to_scene(TransitType.PUSH, "Menu")
     app.start()
 

@@ -18,7 +18,7 @@ class DigitalBox(VisualComponent):
     self.text = str(" ")
     self.type = type
     self.index = index
-    self.label = Label(x, y, font, text_color, self.text, Application()._renderer, type, max, index)
+    self.label = Label(x, y + 5, font, text_color, self.text, Application()._renderer, type, max, index)
     
   def notification(self) -> None:
     if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN:

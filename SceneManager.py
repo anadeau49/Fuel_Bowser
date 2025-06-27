@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import ClassVar, Dict, List, Optional
+from typing import ClassVar, Dict, List, Optional, Callable
 from Scene import Scene
 import sdl2
 
@@ -9,27 +9,26 @@ class TransitType(Enum):
 	POP = 3
 
 class SceneManager:
-	_scenes: ClassVar[Dict[str, Scene]] = {}
+	_scenes: ClassVar[Dict[str, Callable[[], Scene]]] = {}
 	_loaded_scenes: ClassVar[List[Scene]] = []
 	_active_scene: ClassVar[Optional[Scene]] = None
 
 	@classmethod
-	def add_scene(cls, name: str, scene: Scene) -> None:
-		if name not in cls._scenes:
-			cls._scenes[name] = scene
+	def add_scene(cls, name: str, scene: Callable[[], Scene]) -> None:
+		cls._scenes[name] = scene
 
 	@classmethod
 	def remove_scene(cls, name: str) -> None:
-		if name in cls._scenes:
-			del cls._scenes[name]
+		cls._scenes.pop(name, None)
 
 	@classmethod
 	def _push_and_load_scene(cls, name: str) -> None:
-		scene = cls._scenes.get(name)
-		if scene is not None:
-			scene.load()
-			cls._loaded_scenes.append(scene)
-			scene.on_enter()
+		scene_factory = cls._scenes.get(name)
+		scene = scene_factory()
+		scene.load()
+		cls._loaded_scenes.append(scene)
+		cls._active_scene = scene
+		scene.on_enter()
 
 	@classmethod
 	def _pop_and_unload_scene(cls) -> None:
@@ -37,6 +36,8 @@ class SceneManager:
 			scene = cls._loaded_scenes.pop()
 			scene.on_exit()
 			scene.unload()
+
+		cls._active_scene = cls._loaded_scenes[-1] if cls._loaded_scenes else None
 
 	@classmethod
 	def transition_to_scene(cls, transit_type: TransitType, name: str = "") -> None:
@@ -47,8 +48,7 @@ class SceneManager:
 			cls._push_and_load_scene(name)
 		elif transit_type is TransitType.POP:
 			cls._pop_and_unload_scene()
-		cls._active_scene = cls._loaded_scenes[-1] if cls._loaded_scenes else None
-		sdl2.SDL_FlushEvents(sdl2.SDL_TEXTEDITING, sdl2.SDL_TEXTINPUT)
+		sdl2.SDL_FlushEvents(sdl2.SDL_FIRSTEVENT, sdl2.SDL_LASTEVENT)
 		if not sdl2.SDL_IsTextInputActive():
 			sdl2.SDL_StartTextInput()
 

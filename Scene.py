@@ -4,10 +4,10 @@ from VisualComponent import VisualComponent
 from EventDispatcher import EventDispatcher
 
 class Scene(ABC):
+	needs_text_input: bool = False
 	def __init__(self):
 		self.visual_components: List[VisualComponent] = []
 		self.event_dispatcher = EventDispatcher()
-		self._loaded = False
 
 	@abstractmethod
 	def load(self) -> None:
@@ -39,3 +39,9 @@ class Scene(ABC):
   
 	def on_exit(self) -> None:
 		self.event_dispatcher.disable()
+  
+	def on_pause(self)  -> None:
+		pass
+
+	def on_resume(self) -> None: 
+		pass

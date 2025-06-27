@@ -4,9 +4,9 @@ from typing import Tuple
 from VisualComponent import VisualComponent
 from Color import Color
 from Font import Font
-import sdl2.sdlttf as ttf
 from Event import Event
 from Settings import settings
+import sdl2.sdlttf as sdlttf
 
 class Label(VisualComponent):
 	def __init__(self, x: int, y: int, font: Font, color: Color, text: str, renderer: sdl2.SDL_Renderer, type : int, max, index) -> None:
@@ -30,6 +30,13 @@ class Label(VisualComponent):
 
 	def get_text(self) -> str:
 		return self.text
+
+	def center_X(self, font: Font, text : str, position_x : int, width : int) -> None:
+		w = sdl2.c_int()
+		h = sdl2.c_int()
+		sdlttf.TTF_SizeUTF8(font.get_ttf_font(), text.encode("utf-8"), w, h)
+		self.rectangle.x = position_x + (width - w.value) // 2
+
 
 	def change_text(self, new_text: str) -> None:
 		self.text = new_text
