@@ -5,6 +5,8 @@ from Menu import Menu
 from FuelSelection import FuelSelection
 from SceneManager import TransitType
 from Texture import Texture
+from FillCar import FillCar
+from EmptyHoses import EmptyHoses
 
 def main():
     app = Application()
@@ -34,6 +36,8 @@ def main():
         
     app.scene_manager.add_scene("FuelSelection", FuelSelection)
     app.scene_manager.add_scene("Menu", Menu)
+    app.scene_manager.add_scene("FillCar", FillCar)
+    app.scene_manager.add_scene("EmptyHoses", EmptyHoses)
     app.scene_manager.transition_to_scene(TransitType.PUSH, "Menu")
     app.start()
 

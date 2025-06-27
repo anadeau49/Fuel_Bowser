@@ -87,6 +87,10 @@ class Menu(Scene):
 		if Event.get_type() == sdl2.SDL_USEREVENT:
 			if Event.get_event_code() == EventsCode.OPEN_FUEL_SELECTION_SCENE:
 				Application().scene_manager.transition_to_scene(TransitType.PUSH, "FuelSelection")
+			if Event.get_event_code() == EventsCode.OPEN_FILL_CAR_SCENE:
+				Application().scene_manager.transition_to_scene(TransitType.PUSH, "FillCar")
+			if Event.get_event_code() == EventsCode.OPEN_EMPTY_HOSES_SCENE:
+				Application().scene_manager.transition_to_scene(TransitType.PUSH, "EmptyHoses")
 			if Event.get_event_code() == EventsCode.SWITCH_FUEL:
 				if self.button.bg_color == self.color[4]:
 					self.button.bg_color = self.color[3]

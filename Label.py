@@ -38,9 +38,9 @@ class Label(VisualComponent):
 		self.rectangle.x = position_x + (width - w.value) // 2
 
 
-	def change_text(self, new_text: str) -> None:
+	def change_text(self, new_text: str, wrap_width: int = 0) -> None:
 		self.text = new_text
-		surface = sdlttf.TTF_RenderUTF8_Blended(self.font.get_ttf_font(), new_text.encode("utf-8"), self._color)
+		surface = sdlttf.TTF_RenderUTF8_Blended_Wrapped(self.font.get_ttf_font(), new_text.encode("utf-8"), self._color, wrap_width)
 		tex = sdl2.SDL_CreateTextureFromSurface(self.renderer, surface)
 		w = sdl2.c_int(surface.contents.w)
 		h = sdl2.c_int(surface.contents.h)
