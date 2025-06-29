@@ -75,10 +75,13 @@ class Event:
 	def setKey(char) -> None: 
 		if len(char) == 5:
 			char = ' '
-		if len(char) == 3:
+		elif len(char) == 3:
 			Event._sdl_event.type = sdl2.SDL_KEYDOWN
 			sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
-		if len(char) == 1:      
+		elif len(char) == 4:
+			Event._sdl_event.type = sdl2.SDLK_RETURN
+			sdl2.SDL_PushEvent(ctypes.byref(Event._sdl_event))
+		elif len(char) == 1:      
 			raw = char.encode('utf-8') 
 			source_buffer = ctypes.create_string_buffer(raw)
 			Event._sdl_event.type = sdl2.SDL_TEXTINPUT

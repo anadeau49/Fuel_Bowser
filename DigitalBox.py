@@ -24,12 +24,11 @@ class DigitalBox(VisualComponent):
     if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN:
       mx, my = Event.getMouseClicX(), Event.getMouseClicY()
       mouse_point = sdl2.SDL_Point(mx, my)
-      if sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is False:
+      if self.label.hover is False and self.hover is True:
+        self.hover = False
+      elif sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is False:
         self.hover = True
         self.label.hover = True
-      elif sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is True:
-        self.hover = False
-        self.label.hover = False
   
   def draw(self) -> None:
     col = self.ho_color if self.hover else self.bg_color

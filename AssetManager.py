@@ -12,3 +12,9 @@ class AssetManager:
 	@classmethod
 	def get(cls, name: str) -> Optional[Asset]:
 		return cls.assets.get(name)
+
+	@classmethod
+	def dispose_all(cls) -> None:
+		for asset in cls.assets.values():
+			asset.close()
+		cls.assets.clear()

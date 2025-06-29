@@ -1,6 +1,4 @@
 import sdl2
-import sdl2.sdlttf as sdlttf
-from typing import Tuple
 from VisualComponent import VisualComponent
 from Color import Color
 from Font import Font
@@ -31,10 +29,10 @@ class Label(VisualComponent):
 	def get_text(self) -> str:
 		return self.text
 
-	def center_X(self, font: Font, text : str, position_x : int, width : int) -> None:
+	def center_X(self, text : str, position_x : int, width : int) -> None:
 		w = sdl2.c_int()
 		h = sdl2.c_int()
-		sdlttf.TTF_SizeUTF8(font.get_ttf_font(), text.encode("utf-8"), w, h)
+		sdlttf.TTF_SizeUTF8(self.font.get_ttf_font(), text.encode("utf-8"), w, h)
 		self.rectangle.x = position_x + (width - w.value) // 2
 
 
@@ -63,8 +61,10 @@ class Label(VisualComponent):
 			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and self.text:
 				self.text = self.text[:-1]
 				self.change_text(self.text if self.text else " ")
-			settings["box_texts"][self.index] = self.get_text()
-			settings.save()
+			elif Event.get_type() == sdl2.SDLK_RETURN:
+				settings["box_texts"][self.index] = self.get_text()
+				settings.save()
+				self.hover = False
 		if self.type == 2:
 			if self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < self.max:
 				char = Event.get_text_input()         
@@ -73,10 +73,17 @@ class Label(VisualComponent):
 			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and self.text:
 				self.text = self.text[:-1]
 				self.change_text(self.text if self.text else " ")
-			settings["box_texts"][self.index] = self.get_text()
-			settings.save()
+			elif Event.get_type() == sdl2.SDLK_RETURN:
+				settings["box_texts"][self.index] = self.get_text()
+				settings.save()
+				self.hover = False
     
 
 	def draw(self) -> None:
 		dst = sdl2.SDL_Rect(self.rectangle.x, self.rectangle.y, self.rectangle.w, self.rectangle.h)
 		sdl2.SDL_RenderCopy(self.renderer, self._texture, None, dst)
+  
+	def dispose(self) -> None:
+		if self._texture:
+			sdl2.SDL_DestroyTexture(self._texture)
+			self._texture = None

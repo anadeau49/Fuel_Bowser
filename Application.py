@@ -42,6 +42,7 @@ class Application(metaclass=Singleton):
 		self.asset_manager.get("littleText").close()
 		self.asset_manager.get("text").close()
 		self.asset_manager.get("title").close()
+		self.asset_manager.dispose_all()
 		sdlttf.TTF_Quit()
 		sdl2.SDL_Quit()
 		sys.exit(0)

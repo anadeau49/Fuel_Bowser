@@ -12,7 +12,6 @@ class Font(Asset):
 			sdlttf.TTF_CloseFont(self._font)
 
 	def get_ttf_font(self) -> sdlttf.TTF_Font:
-		"""Return the underlying TTF_Font pointer."""
 		return self._font
 
 	def getType(self) -> str:

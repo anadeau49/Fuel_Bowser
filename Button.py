@@ -19,7 +19,7 @@ class Button(VisualComponent, Observer):
 		self.label.set_position(x_Label, y_Label)
 
 	def set_position(self, x: int, y: int) -> None:
-		self.set_position(x, y)
+		super().set_position(x, y)
 		self.label.set_position(self.rectangle.x + (self.rectangle.w - self.label.get_width()) // 2, self.rectangle.y + (self.rectangle.h - self.label.get_height()) // 2)
 
 	def notification(self) -> None:
