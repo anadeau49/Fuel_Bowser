@@ -13,4 +13,5 @@ class EventsCode(IntEnum):
 	OPEN_EMPTY_HOSES_SCENE = auto()
 	APPLY_SETTINGS = auto()
 	SWITCH_FUEL = auto()
+	RUN = auto()
 	QUIT_GAME = auto()

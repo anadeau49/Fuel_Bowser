@@ -38,11 +38,19 @@ class Application(metaclass=Singleton):
 		self.stop()
 
 	def stop(self) -> None:
+		t0 = time.perf_counter()
 		self.asset_manager.dispose_all()
+		print("dispose_all:", time.perf_counter() - t0)
+
+		t1 = time.perf_counter()
 		sdl2.SDL_DestroyRenderer(self._renderer)
 		sdl2.SDL_DestroyWindow(self._window)
+		print("destroy renderer/window:", time.perf_counter() - t1)
+
+		t2 = time.perf_counter()
 		sdlttf.TTF_Quit()
 		sdl2.SDL_Quit()
+		print("SDL_Quit:", time.perf_counter() - t2)
 		sys.exit(0)
 
 	def get_screen_width(self) -> int:

@@ -11,6 +11,7 @@ from Hud import Hud
 from Event import Event
 from SceneManager import TransitType
 from Settings import settings
+from LoadCell import LoadCell
 
 
 class Menu(Scene):
@@ -72,7 +73,7 @@ class Menu(Scene):
 		self.visual_components.append(self.label_button)
 		self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONDOWN, self.button)
 		self.event_dispatcher.bind(sdl2.SDL_MOUSEBUTTONUP, self.button)
-		self.button_cell = Button(925, 665, 960, 695, 300,100,self.font, "LOAD CELL", self.color[3], self.color[3], self.color[3], self.color[0], None, Application()._renderer)
+		self.button_cell = LoadCell(925, 665, 960, 695, 300,100,self.font, self.font3,"LOAD CELL", self.color[3], self.color[3], self.color[3], self.color[0], Application()._renderer)
 		self.visual_components.append(self.button_cell)
 		self.label_cell = Label(950, 735, self.font3, self.color[0], "not ready for transport", Application()._renderer, None, None, None)
 		self.visual_components.append(self.label_cell)
