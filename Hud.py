@@ -23,3 +23,6 @@ class Hud():
 	def update(self) -> None:
 		if datetime.now().strftime("%Y-%m-%d   %H:%M:%S") != self.date_Label.text:
 			self.date_Label.change_text(datetime.now().strftime("%Y-%m-%d   %H:%M:%S"))
+   
+	def dispose(self):
+		self.date_Label.dispose()

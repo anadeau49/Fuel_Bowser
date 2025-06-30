@@ -3,7 +3,6 @@ from VisualComponent import VisualComponent
 from Color import Color
 from Font import Font
 from Event import Event
-from Settings import settings
 import sdl2.sdlttf as sdlttf
 
 class Label(VisualComponent):
@@ -61,10 +60,6 @@ class Label(VisualComponent):
 			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and self.text:
 				self.text = self.text[:-1]
 				self.change_text(self.text if self.text else " ")
-			elif Event.get_type() == sdl2.SDLK_RETURN:
-				settings["box_texts"][self.index] = self.get_text()
-				settings.save()
-				self.hover = False
 		if self.type == 2:
 			if self.hover and Event.get_type() == sdl2.SDL_TEXTINPUT and len(self.text) < self.max:
 				char = Event.get_text_input()         
@@ -73,10 +68,6 @@ class Label(VisualComponent):
 			elif self.hover and Event.get_type() == sdl2.SDL_KEYDOWN and self.text:
 				self.text = self.text[:-1]
 				self.change_text(self.text if self.text else " ")
-			elif Event.get_type() == sdl2.SDLK_RETURN:
-				settings["box_texts"][self.index] = self.get_text()
-				settings.save()
-				self.hover = False
     
 
 	def draw(self) -> None:
@@ -87,3 +78,6 @@ class Label(VisualComponent):
 		if self._texture:
 			sdl2.SDL_DestroyTexture(self._texture)
 			self._texture = None
+   
+	def __del__(self):
+		self.dispose()

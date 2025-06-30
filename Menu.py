@@ -1,5 +1,4 @@
 from Scene import Scene
-from Texture import Texture
 from Image import Image
 from Label import Label
 from Application import Application
@@ -8,7 +7,6 @@ from Button import Button
 from Color import Color
 import sdl2
 import sdl2.sdlttf as sdlttf
-from datetime import datetime
 from Hud import Hud
 from Event import Event
 from SceneManager import TransitType
@@ -81,6 +79,9 @@ class Menu(Scene):
   
 	def unload(self) -> None:
 		self.event_dispatcher.clear()
+		self.hud.dispose()
+		for comp in self.visual_components:
+			comp.dispose()
 		self.visual_components.clear()
   
 	def handle_event(self) -> None:
@@ -97,28 +98,28 @@ class Menu(Scene):
 					self.button.ho_color = self.color[3]
 					self.button.br_color = self.color[3]
 					self.button.change_text(settings["box_texts"][4])
-					self.button.label.center_X(self.font, settings["box_texts"][4], 50, 300)
+					self.button.label.center_X(settings["box_texts"][4], 50, 300)
 					string = settings["box_texts"][16] + " lb/l"
 					self.label_button.change_text(string)
-					self.label_button.center_X(self.font3, string, 50, 300)
+					self.label_button.center_X(string, 50, 300)
 				elif self.button.bg_color == self.color[3]:
 					self.button.bg_color = self.color[2]
 					self.button.ho_color = self.color[2]
 					self.button.br_color = self.color[2]
 					self.button.change_text(settings["box_texts"][5])
-					self.button.label.center_X(self.font, settings["box_texts"][5], 50, 300)
+					self.button.label.center_X(settings["box_texts"][5], 50, 300)
 					string = settings["box_texts"][17] + " lb/l"
 					self.label_button.change_text(string)
-					self.label_button.center_X(self.font3, string, 50, 300)
+					self.label_button.center_X(string, 50, 300)
 				elif self.button.bg_color == self.color[2]:
 					self.button.bg_color = self.color[4]
 					self.button.ho_color = self.color[4]
 					self.button.br_color = self.color[4]
 					self.button.change_text(settings["box_texts"][3])
-					self.button.label.center_X(self.font, settings["box_texts"][3], 50, 300)
+					self.button.label.center_X(settings["box_texts"][3], 50, 300)
 					string = settings["box_texts"][15] + " lb/l"
 					self.label_button.change_text(string)
-					self.label_button.center_X(self.font3, string, 50, 300)
+					self.label_button.center_X(string, 50, 300)
 		else:
 			self.event_dispatcher.notify()
   

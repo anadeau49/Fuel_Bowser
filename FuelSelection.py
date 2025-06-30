@@ -20,7 +20,6 @@ class FuelSelection(Scene):
 	def __init__(self):
 		super().__init__()
 		self.boxes: List[DigitalBox] = []
-
 	def load(self) -> None:
 		self.keyboard = KeyBoard(self)
 		self.hud = Hud(self)
@@ -158,15 +157,22 @@ class FuelSelection(Scene):
 		for idx, bx in enumerate(self.boxes):
 			if bx.hover:
 				self.boxes.pop(idx)    
-				for other in self.boxes:    
-					other.hover = False
-					other.label.hover = False
+				for other in self.boxes:  
+					if other.hover == True:
+						other.hover = False
+						other.label.hover = False
+						settings["box_texts"][other.label.index] = other.label.get_text()
+						settings.save()
 				self.boxes.append(bx)          
 				break
 	
 	def unload(self) -> None:
 		self.event_dispatcher.clear()
+		self.hud.dispose()
+		for comp in self.visual_components:
+			comp.dispose()
 		self.visual_components.clear()
+		self.boxes.clear()
 
 	def handle_event(self) -> None:
 		if Event.get_type() == sdl2.SDL_USEREVENT:
@@ -181,4 +187,3 @@ class FuelSelection(Scene):
 	def handle_refresh(self) -> None:
 		for component in self.visual_components:
 			component.draw()
-

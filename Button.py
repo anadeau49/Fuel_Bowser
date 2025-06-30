@@ -51,3 +51,6 @@ class Button(VisualComponent, Observer):
 		br, bg, bb, ba = self.br_color.to_tuple()
 		gfx.roundedRectangleRGBA(self.renderer, x1, y1, x2, y2, radius, br, bg, bb, ba)
 		self.label.draw()
+  
+	def dispose(self) -> None:
+		self.label.dispose()

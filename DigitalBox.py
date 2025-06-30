@@ -5,7 +5,7 @@ from Label import Label
 from Application import Application
 from Event import Event
 import sdl2.sdlgfx as gfx
-import sdl2.sdlttf as ttf
+from Settings import settings
 
 class DigitalBox(VisualComponent):
   def __init__(self, x : int, y : int, w : int, h : int, font, text: str, background_color: Color, hovered_color: Color, border_color: Color, text_color: Color, type, max, index) -> None:
@@ -24,12 +24,16 @@ class DigitalBox(VisualComponent):
     if Event.get_type() == sdl2.SDL_MOUSEBUTTONDOWN:
       mx, my = Event.getMouseClicX(), Event.getMouseClicY()
       mouse_point = sdl2.SDL_Point(mx, my)
-      if self.label.hover is False and self.hover is True:
-        self.hover = False
-      elif sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is False:
+      if sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is False:
         self.hover = True
         self.label.hover = True
-  
+      elif sdl2.SDL_PointInRect(mouse_point, self.rectangle) and self.hover is True:
+        self.hover = False
+        self.label.hover = False
+        settings["box_texts"][self.label.index] = self.label.get_text()
+        settings.save()
+
+    
   def draw(self) -> None:
     col = self.ho_color if self.hover else self.bg_color
     r, g, b, a = col.to_tuple()
@@ -43,3 +47,6 @@ class DigitalBox(VisualComponent):
     br, bg, bb, ba = self.br_color.to_tuple()
     gfx.roundedRectangleRGBA(Application()._renderer, x1, y1, x2, y2, radius, br, bg, bb, ba)
     self.label.draw()   
+    
+  def dispose(self) -> None:
+    self.label.dispose()

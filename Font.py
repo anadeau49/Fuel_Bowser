@@ -1,4 +1,3 @@
-import sdl2
 import sdl2.sdlttf as sdlttf
 from Asset import Asset
 
@@ -8,8 +7,9 @@ class Font(Asset):
 		self._font = sdlttf.TTF_OpenFont(filepath.encode("utf-8"), size)
 
 	def close(self) -> None:
-		if hasattr(self, "_font") and self._font:
+		if self._font:
 			sdlttf.TTF_CloseFont(self._font)
+			self._font = None
 
 	def get_ttf_font(self) -> sdlttf.TTF_Font:
 		return self._font

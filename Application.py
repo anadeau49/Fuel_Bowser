@@ -7,6 +7,7 @@ from Singleton import Singleton
 from AssetManager import AssetManager
 from SceneManager import SceneManager
 from Event import Event
+import time
 
 class Application(metaclass=Singleton):
 	def __init__(self):
@@ -37,12 +38,9 @@ class Application(metaclass=Singleton):
 		self.stop()
 
 	def stop(self) -> None:
+		self.asset_manager.dispose_all()
 		sdl2.SDL_DestroyRenderer(self._renderer)
 		sdl2.SDL_DestroyWindow(self._window)
-		self.asset_manager.get("littleText").close()
-		self.asset_manager.get("text").close()
-		self.asset_manager.get("title").close()
-		self.asset_manager.dispose_all()
 		sdlttf.TTF_Quit()
 		sdl2.SDL_Quit()
 		sys.exit(0)

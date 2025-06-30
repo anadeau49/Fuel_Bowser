@@ -12,5 +12,7 @@ class Image(VisualComponent):
 		pass
 
 	def draw(self) -> None:
-		"""Draw the image’s texture to the screen."""
 		sdl2.SDL_RenderCopy(Application()._renderer, self.texture, None, byref(self.rectangle))
+  
+	def dispose(self) -> None:
+		self.texture = None

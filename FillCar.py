@@ -6,15 +6,12 @@ import sdl2.sdlttf as sdlttf
 from Label import Label
 import sdl2
 from Hud import Hud
-from KeyBoard import KeyBoard
-from DigitalBox import DigitalBox
-from typing import List
 from Button import Button
 from EventsCode import EventsCode
-from Settings import settings
 from SceneManager import TransitType
 import sdl2
 from Event import Event
+from TextBox import TextBox
 
 class FillCar(Scene):
 	def __init__(self):
@@ -31,7 +28,7 @@ class FillCar(Scene):
 		h = sdl2.c_int()
 		sdlttf.TTF_SizeUTF8(font2.get_ttf_font(), "FILL CAR".encode("utf-8"), w, h)
 		self.visual_components.append(Label((Application().window_width - w.value) // 2, 80, font2, color[0], "FILL CAR", Application()._renderer, 0, 0, None))
-		task = Button(140, 150, 190,200,1000,500,font, " ",color[1],color[1],color[0], color[0],None, Application()._renderer)
+		task = TextBox(140, 150, 190,200,1000,500,font, " ",color[1],color[0], color[0], Application()._renderer)
 		task.label.change_text(texte, 950)
 		self.visual_components.append(task)
 		self.visual_components.append(Button(150,600,150,600,59,39,font, " ", color[1], color[1], color[1], color[1], EventsCode.PREVIOUS_SCENE, Application()._renderer))
@@ -41,8 +38,11 @@ class FillCar(Scene):
 		
 	def unload(self) -> None:
 		self.event_dispatcher.clear()
-		self.visual_components.clear()
-
+		self.hud.dispose()
+		for comp in self.visual_components:
+			comp.dispose()
+		self.visual_components.clear()	
+  
 	def handle_event(self) -> None:
 		if Event.get_type() == sdl2.SDL_USEREVENT:
 			if Event.get_event_code() == EventsCode.PREVIOUS_SCENE:

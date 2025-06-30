@@ -19,6 +19,9 @@ class VisualComponent(Observer, ABC):
 	def set_position(self, x: int, y: int) -> None:
 		self.rectangle.x = x
 		self.rectangle.y = y
+  
+	def dispose(self):
+		pass
 
 	@abstractmethod
 	def draw(self) -> None:
